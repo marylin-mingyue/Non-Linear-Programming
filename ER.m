@@ -1,0 +1,22 @@
+a = 100;
+n = 2;
+x1 = linspace(-2,2,100);
+x2 = linspace (-2,2,100);
+[X1, X2] = meshgrid(x1,x2);
+F = a*(X2-X1.^2).^2 + (1-X1).^2;
+figure;
+surf(X1,X2,F);
+xlabel('x_1');
+ylabel('x_2');
+z_label('f(x)');
+title ('n = 2');
+hold on;
+contour3(X1,X2,F,20,'k-');
+hold off;
+view (45,30);
+figure;
+contour(X1,X2,F,50);
+xlabel('x_1')
+contour(X1,X2,F,50);
+xlabel('x_1');
+ylabel('x_2');
